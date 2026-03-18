@@ -1,0 +1,89 @@
+# Clash Gaming Low-Latency Template
+# Steam / Epic / Riot / Blizzard optimized routing
+# Full guide: https://clashx.tech/clash-config-templates
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "Game-HK"
+    type: ss
+    server: hk.example.com
+    port: 443
+    cipher: aes-256-gcm
+    password: "your-password"
+
+  - name: "Game-JP"
+    type: trojan
+    server: jp.example.com
+    port: 443
+    password: "your-password"
+    sni: jp.example.com
+
+  - name: "Game-SG"
+    type: vmess
+    server: sg.example.com
+    port: 443
+    uuid: "00000000-0000-0000-0000-000000000000"
+    alterId: 0
+    cipher: auto
+
+proxy-groups:
+  - name: "Game"
+    type: url-test
+    proxies: [Game-HK, Game-JP, Game-SG]
+    url: "http://www.gstatic.com/generate_204"
+    interval: 150
+
+  - name: "Steam"
+    type: select
+    proxies: [Game-HK, Game-JP, Game-SG, DIRECT]
+
+  - name: "General"
+    type: select
+    proxies: [Game-HK, Game-JP, Game-SG, DIRECT]
+
+rules:
+  # Steam
+  - DOMAIN-SUFFIX,steampowered.com,Steam
+  - DOMAIN-SUFFIX,steamcommunity.com,Steam
+  - DOMAIN-SUFFIX,steamstatic.com,Steam
+  - DOMAIN-SUFFIX,steamusercontent.com,Steam
+  - DOMAIN-SUFFIX,steamcontent.com,Steam
+  - DOMAIN-SUFFIX,valve.net,Steam
+
+  # Epic Games
+  - DOMAIN-SUFFIX,epicgames.com,Game
+  - DOMAIN-SUFFIX,unrealengine.com,Game
+  - DOMAIN-SUFFIX,ol.epicgames.com,Game
+
+  # Riot Games (LoL, Valorant)
+  - DOMAIN-SUFFIX,riotgames.com,Game
+  - DOMAIN-SUFFIX,leagueoflegends.com,Game
+  - DOMAIN-SUFFIX,riotcdn.net,Game
+  - DOMAIN-SUFFIX,playvalorant.com,Game
+
+  # Blizzard
+  - DOMAIN-SUFFIX,blizzard.com,Game
+  - DOMAIN-SUFFIX,battle.net,Game
+  - DOMAIN-SUFFIX,blzstatic.cn,DIRECT
+
+  # Xbox / Microsoft
+  - DOMAIN-SUFFIX,xbox.com,Game
+  - DOMAIN-SUFFIX,xboxlive.com,Game
+
+  # PlayStation
+  - DOMAIN-SUFFIX,playstation.com,Game
+  - DOMAIN-SUFFIX,playstation.net,Game
+
+  # Discord (voice chat)
+  - DOMAIN-SUFFIX,discord.com,Game
+  - DOMAIN-SUFFIX,discordapp.com,Game
+  - DOMAIN-SUFFIX,discord.gg,Game
+  - DOMAIN-SUFFIX,discord.media,Game
+
+  - GEOIP,CN,DIRECT
+  - MATCH,General

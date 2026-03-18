@@ -1,0 +1,100 @@
+# Clash Developer Workflow Template
+# GitHub / NPM / Docker / PyPI / Homebrew routing
+# Full guide: https://clashx.tech/clash-config-templates
+
+mixed-port: 7890
+allow-lan: true
+bind-address: "*"
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+dns:
+  enable: true
+  listen: 0.0.0.0:53
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    ipcidr:
+      - 240.0.0.0/4
+
+proxies:
+  - name: "Dev-HK"
+    type: ss
+    server: hk.example.com
+    port: 443
+    cipher: aes-256-gcm
+    password: "your-password"
+
+  - name: "Dev-US"
+    type: trojan
+    server: us.example.com
+    port: 443
+    password: "your-password"
+    sni: us.example.com
+
+proxy-groups:
+  - name: "Dev-Proxy"
+    type: url-test
+    proxies: [Dev-HK, Dev-US]
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+
+  - name: "Manual"
+    type: select
+    proxies: [Dev-HK, Dev-US, DIRECT]
+
+rules:
+  # GitHub
+  - DOMAIN-SUFFIX,github.com,Dev-Proxy
+  - DOMAIN-SUFFIX,github.io,Dev-Proxy
+  - DOMAIN-SUFFIX,githubapp.com,Dev-Proxy
+  - DOMAIN-SUFFIX,githubassets.com,Dev-Proxy
+  - DOMAIN-SUFFIX,githubusercontent.com,Dev-Proxy
+  - DOMAIN-SUFFIX,github.dev,Dev-Proxy
+
+  # NPM / Yarn
+  - DOMAIN-SUFFIX,npmjs.org,Dev-Proxy
+  - DOMAIN-SUFFIX,npmjs.com,Dev-Proxy
+  - DOMAIN-SUFFIX,yarnpkg.com,Dev-Proxy
+
+  # Docker
+  - DOMAIN-SUFFIX,docker.io,Dev-Proxy
+  - DOMAIN-SUFFIX,docker.com,Dev-Proxy
+  - DOMAIN-SUFFIX,dockerhub.com,Dev-Proxy
+  - DOMAIN-SUFFIX,gcr.io,Dev-Proxy
+  - DOMAIN-SUFFIX,ghcr.io,Dev-Proxy
+
+  # PyPI
+  - DOMAIN-SUFFIX,pypi.org,Dev-Proxy
+  - DOMAIN-SUFFIX,pythonhosted.org,Dev-Proxy
+
+  # Homebrew
+  - DOMAIN-SUFFIX,brew.sh,Dev-Proxy
+  - DOMAIN-SUFFIX,homebrew.github.io,Dev-Proxy
+
+  # Go modules
+  - DOMAIN-SUFFIX,golang.org,Dev-Proxy
+  - DOMAIN-SUFFIX,go.dev,Dev-Proxy
+  - DOMAIN-SUFFIX,pkg.go.dev,Dev-Proxy
+
+  # Rust / Cargo
+  - DOMAIN-SUFFIX,crates.io,Dev-Proxy
+  - DOMAIN-SUFFIX,static.rust-lang.org,Dev-Proxy
+
+  # Stack Overflow & Docs
+  - DOMAIN-SUFFIX,stackoverflow.com,Dev-Proxy
+  - DOMAIN-SUFFIX,stackexchange.com,Dev-Proxy
+  - DOMAIN-SUFFIX,google.com,Dev-Proxy
+  - DOMAIN-SUFFIX,googleapis.com,Dev-Proxy
+
+  # Domestic
+  - GEOIP,CN,DIRECT
+  - MATCH,Dev-Proxy

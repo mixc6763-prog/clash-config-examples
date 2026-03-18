@@ -1,0 +1,37 @@
+# Streaming platform domain rules
+# Import into your Clash config's rules section
+# More rules: https://clashx.tech/clash-config-templates
+
+# Netflix
+  - DOMAIN-SUFFIX,netflix.com,Streaming
+  - DOMAIN-SUFFIX,netflix.net,Streaming
+  - DOMAIN-SUFFIX,nflximg.com,Streaming
+  - DOMAIN-SUFFIX,nflximg.net,Streaming
+  - DOMAIN-SUFFIX,nflxvideo.net,Streaming
+  - DOMAIN-SUFFIX,nflxso.net,Streaming
+  - DOMAIN-SUFFIX,nflxext.com,Streaming
+
+# Disney+
+  - DOMAIN-SUFFIX,disneyplus.com,Streaming
+  - DOMAIN-SUFFIX,disney-plus.net,Streaming
+  - DOMAIN-SUFFIX,dssott.com,Streaming
+  - DOMAIN-SUFFIX,bamgrid.com,Streaming
+
+# YouTube
+  - DOMAIN-SUFFIX,youtube.com,Streaming
+  - DOMAIN-SUFFIX,googlevideo.com,Streaming
+  - DOMAIN-SUFFIX,ytimg.com,Streaming
+  - DOMAIN-SUFFIX,youtu.be,Streaming
+
+# Spotify
+  - DOMAIN-SUFFIX,spotify.com,Streaming
+  - DOMAIN-SUFFIX,spotifycdn.com,Streaming
+  - DOMAIN-SUFFIX,scdn.co,Streaming
+
+# HBO Max
+  - DOMAIN-SUFFIX,hbomax.com,Streaming
+  - DOMAIN-SUFFIX,hbo.com,Streaming
+
+# Amazon Prime Video
+  - DOMAIN-SUFFIX,primevideo.com,Streaming
+  - DOMAIN-SUFFIX,amazonvideo.com,Streaming

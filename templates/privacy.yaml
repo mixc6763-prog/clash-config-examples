@@ -1,0 +1,65 @@
+# Clash Privacy-First Template
+# All traffic through proxy by default, DNS over HTTPS
+# Full guide: https://clashx.tech/clash-config-templates
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+tun:
+  enable: true
+  stack: system
+  auto-route: true
+  auto-detect-interface: true
+
+dns:
+  enable: true
+  listen: 0.0.0.0:53
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+  fallback:
+    - https://1.0.0.1/dns-query
+    - https://8.8.4.4/dns-query
+  fallback-filter:
+    geoip: true
+
+proxies:
+  - name: "Privacy-CH"
+    type: trojan
+    server: ch.example.com
+    port: 443
+    password: "your-password"
+    sni: ch.example.com
+
+  - name: "Privacy-IS"
+    type: trojan
+    server: is.example.com
+    port: 443
+    password: "your-password"
+    sni: is.example.com
+
+proxy-groups:
+  - name: "Privacy"
+    type: url-test
+    proxies: [Privacy-CH, Privacy-IS]
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+
+rules:
+  # Only domestic services go direct
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - DOMAIN-SUFFIX,alipay.com,DIRECT
+  - DOMAIN-SUFFIX,taobao.com,DIRECT
+  - DOMAIN-SUFFIX,jd.com,DIRECT
+  - DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+  - DOMAIN-SUFFIX,wechat.com,DIRECT
+  - DOMAIN-KEYWORD,baidu,DIRECT
+  - GEOIP,CN,DIRECT
+
+  # Everything else through proxy
+  - MATCH,Privacy

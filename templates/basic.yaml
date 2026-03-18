@@ -1,0 +1,60 @@
+# Clash Basic Config Template
+# Full guide: https://clashx.tech/clash-config-templates
+# Validate: https://clashx.tech/clash-config-validator
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "HK-Server"
+    type: ss
+    server: your-server.example.com
+    port: 443
+    cipher: aes-256-gcm
+    password: "your-password-here"
+
+  - name: "US-Server"
+    type: trojan
+    server: us.example.com
+    port: 443
+    password: "your-password-here"
+    sni: us.example.com
+
+  - name: "JP-Server"
+    type: vmess
+    server: jp.example.com
+    port: 443
+    uuid: "00000000-0000-0000-0000-000000000000"
+    alterId: 0
+    cipher: auto
+    tls: true
+
+proxy-groups:
+  - name: "Proxy"
+    type: select
+    proxies:
+      - HK-Server
+      - US-Server
+      - JP-Server
+      - DIRECT
+
+  - name: "Auto"
+    type: url-test
+    proxies:
+      - HK-Server
+      - US-Server
+      - JP-Server
+    url: "http://www.gstatic.com/generate_204"
+    interval: 300
+
+rules:
+  - DOMAIN-SUFFIX,google.com,Proxy
+  - DOMAIN-SUFFIX,github.com,Proxy
+  - DOMAIN-SUFFIX,googleapis.com,Proxy
+  - DOMAIN-KEYWORD,youtube,Proxy
+  - DOMAIN-KEYWORD,twitter,Proxy
+  - GEOIP,CN,DIRECT
+  - MATCH,Proxy

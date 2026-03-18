@@ -1,0 +1,95 @@
+# Clash Streaming Media Split Routing Template
+# Netflix / Disney+ / YouTube / Spotify dedicated routing
+# Full guide: https://clashx.tech/clash-config-templates
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+external-controller: 127.0.0.1:9090
+
+proxies:
+  - name: "HK-Node"
+    type: ss
+    server: hk.example.com
+    port: 443
+    cipher: aes-256-gcm
+    password: "your-password"
+
+  - name: "US-Node"
+    type: trojan
+    server: us.example.com
+    port: 443
+    password: "your-password"
+    sni: us.example.com
+
+  - name: "SG-Node"
+    type: vmess
+    server: sg.example.com
+    port: 443
+    uuid: "00000000-0000-0000-0000-000000000000"
+    alterId: 0
+    cipher: auto
+
+proxy-groups:
+  - name: "Proxy"
+    type: select
+    proxies: [HK-Node, US-Node, SG-Node, DIRECT]
+
+  - name: "Netflix"
+    type: select
+    proxies: [US-Node, SG-Node, HK-Node]
+
+  - name: "Disney+"
+    type: select
+    proxies: [US-Node, SG-Node, HK-Node]
+
+  - name: "YouTube"
+    type: select
+    proxies: [HK-Node, US-Node, SG-Node]
+
+  - name: "Spotify"
+    type: select
+    proxies: [US-Node, HK-Node, SG-Node]
+
+  - name: "Domestic"
+    type: select
+    proxies: [DIRECT, Proxy]
+
+rules:
+  # Netflix
+  - DOMAIN-SUFFIX,netflix.com,Netflix
+  - DOMAIN-SUFFIX,netflix.net,Netflix
+  - DOMAIN-SUFFIX,nflximg.com,Netflix
+  - DOMAIN-SUFFIX,nflximg.net,Netflix
+  - DOMAIN-SUFFIX,nflxvideo.net,Netflix
+  - DOMAIN-SUFFIX,nflxso.net,Netflix
+  - DOMAIN-SUFFIX,nflxext.com,Netflix
+
+  # Disney+
+  - DOMAIN-SUFFIX,disneyplus.com,Disney+
+  - DOMAIN-SUFFIX,disney-plus.net,Disney+
+  - DOMAIN-SUFFIX,dssott.com,Disney+
+  - DOMAIN-SUFFIX,bamgrid.com,Disney+
+
+  # YouTube
+  - DOMAIN-SUFFIX,youtube.com,YouTube
+  - DOMAIN-SUFFIX,googlevideo.com,YouTube
+  - DOMAIN-SUFFIX,ytimg.com,YouTube
+  - DOMAIN-SUFFIX,youtu.be,YouTube
+  - DOMAIN-SUFFIX,yt.be,YouTube
+
+  # Spotify
+  - DOMAIN-SUFFIX,spotify.com,Spotify
+  - DOMAIN-SUFFIX,spotifycdn.com,Spotify
+  - DOMAIN-SUFFIX,scdn.co,Spotify
+  - DOMAIN-SUFFIX,pscdn.co,Spotify
+
+  # Domestic streaming (direct)
+  - DOMAIN-SUFFIX,bilibili.com,Domestic
+  - DOMAIN-SUFFIX,iqiyi.com,Domestic
+  - DOMAIN-SUFFIX,youku.com,Domestic
+
+  # General
+  - GEOIP,CN,DIRECT
+  - MATCH,Proxy

@@ -1,0 +1,41 @@
+# Developer services domain rules
+# GitHub / NPM / Docker / PyPI / Go / Rust
+# More rules: https://clashx.tech/clash-config-templates
+
+# GitHub
+  - DOMAIN-SUFFIX,github.com,Dev
+  - DOMAIN-SUFFIX,github.io,Dev
+  - DOMAIN-SUFFIX,githubapp.com,Dev
+  - DOMAIN-SUFFIX,githubassets.com,Dev
+  - DOMAIN-SUFFIX,githubusercontent.com,Dev
+  - DOMAIN-SUFFIX,github.dev,Dev
+
+# NPM / Yarn
+  - DOMAIN-SUFFIX,npmjs.org,Dev
+  - DOMAIN-SUFFIX,npmjs.com,Dev
+  - DOMAIN-SUFFIX,yarnpkg.com,Dev
+
+# Docker
+  - DOMAIN-SUFFIX,docker.io,Dev
+  - DOMAIN-SUFFIX,docker.com,Dev
+  - DOMAIN-SUFFIX,dockerhub.com,Dev
+  - DOMAIN-SUFFIX,gcr.io,Dev
+  - DOMAIN-SUFFIX,ghcr.io,Dev
+
+# PyPI
+  - DOMAIN-SUFFIX,pypi.org,Dev
+  - DOMAIN-SUFFIX,pythonhosted.org,Dev
+
+# Go
+  - DOMAIN-SUFFIX,golang.org,Dev
+  - DOMAIN-SUFFIX,go.dev,Dev
+  - DOMAIN-SUFFIX,pkg.go.dev,Dev
+  - DOMAIN-SUFFIX,proxy.golang.org,Dev
+
+# Rust / Cargo
+  - DOMAIN-SUFFIX,crates.io,Dev
+  - DOMAIN-SUFFIX,static.rust-lang.org,Dev
+
+# Homebrew
+  - DOMAIN-SUFFIX,brew.sh,Dev
+  - DOMAIN-SUFFIX,homebrew.github.io,Dev
